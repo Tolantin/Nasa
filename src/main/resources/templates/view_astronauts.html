@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html data-th-replace="~{layout/layout :: frag_layout(content= ~{::main})}">
+<main>
+    <h2>Liste des astronautes</h2>
+
+    <p>
+        <a href="/astronauts/add">Ajouter un astronaute</a>
+    </p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Firstname</th>
+            <th>Lastname</th>
+            <th>Birthday</th>
+            <th>Missions</th>
+            <th>Details</th>
+            <th>Supprimer</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr data-th-each="item : ${astronautList}">
+            <td data-th-text="${item.firstname}"></td>
+            <td data-th-text="${item.lastname}"></td>
+            <td data-th-text="${item.birthday}"></td>
+            <td data-th-text="${item.missions}"></td>
+            <td><a data-th-href="@{/astronauts/details(id=${item.id})}">Details</a></td>
+            <td><a data-th-href="@{/astronauts/delete(id=${item.id})}">Supprimer</a></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</html>

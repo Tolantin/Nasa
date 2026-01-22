@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html data-th-replace="~{layout/layout :: frag_layout(content= ~{::main})}" lang="fr">
+<main>
+    <h2>Profil</h2>
+
+    <p><strong>Pseudo :</strong> <span th:text="${user.pseudo}"></span></p>
+    <p><strong>Email :</strong> <span th:text="${user.email}"></span></p>
+
+    <!-- Logout = POST /logout (Spring Security) -->
+    <form th:action="@{/logout}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <button type="submit">Déconnexion</button>
+    </form>
+</main>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html data-th-replace="~{layout/layout :: frag_layout(content= ~{::main})}">
+<main>
+    <h2>Ajouter un astronaute</h2>
+
+    <form th:action="@{/astronauts/add}"
+          method="post"
+          data-th-object="${astronaut}">
+        <ul class="flex-outer">
+            <li>
+                <label for="idFirstname">Firstname</label>
+                <input id="idFirstname" type="text" data-th-field="*{firstname}">
+            </li>
+            <li>
+                <label for="idLastname">Lastname</label>
+                <input id="idLastname" type="text" data-th-field="*{lastname}">
+            </li>
+            <li>
+                <label for="idBirthday">Birthday</label>
+                <input id="idBirthday" type="date" data-th-field="*{birthday}">
+            </li>
+            <li>
+                <label for="idMissions">Missions</label>
+                <textarea id="idMissions" rows="3" data-th-field="*{missions}"></textarea>
+            </li>
+            <li>
+                <button type="submit">Enregistrer</button>
+            </li>
+        </ul>
+    </form>
+</main>
+</html>

@@ -1,0 +1,45 @@
+<html data-th-fragment="frag_layout(content)">
+<head>
+    <meta charset="UTF-8">
+    <title>NASA - Astronauts</title>
+
+    <link rel="stylesheet" href="/css/general.css">
+</head>
+<body class="master">
+<header>
+    <h2 id="nav-title">Astronauts</h2>
+    <img src="/image/wallpaperAstronaut.jpg" />
+    <nav>
+        <ul>
+            <li><a href="/">Accueil</a></li>
+
+            <!-- affiché uniquement si on est connecté -->
+            <li th:if="${#authorization.expression('isAuthenticated()')}">
+                <a href="/astronauts">Astronautes</a>
+            </li>
+
+            <!-- affiché uniquement si on est connecté -->
+            <li th:if="${#authorization.expression('isAuthenticated()')}">
+                <a href="/profile">Profil</a>
+            </li>
+
+            <!-- affiché uniquement si on est déconnecté -->
+            <li th:if="${!#authorization.expression('isAuthenticated()')}">
+                <a href="/register">Inscription</a>
+            </li>
+
+            <!-- affiché uniquement si on est déconnecté -->
+            <li th:if="${!#authorization.expression('isAuthenticated()')}">
+                <a href="/login">Connexion</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<main data-th-replace="${content}"></main>
+
+<footer>
+    <p>&copy; NASA</p>
+</footer>
+</body>
+</html>
